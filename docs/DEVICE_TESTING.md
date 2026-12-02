@@ -10,7 +10,7 @@ this recommendation.
 custom native build — see `AUDIT.md`/`docs/ARCHITECTURE.md` for the
 approved stack, none of which needs native config beyond what Expo Go
 already includes (expo-sqlite, expo-clipboard, expo-network, expo-symbols;
-react-native-reanimated/worklets pinned at the versions Expo's own SDK 57
+react-native-reanimated/worklets pinned at the versions bundled with Expo SDK 58 (`expo/bundledNativeModules.json`)
 template generator selected).
 
 ## What you need
@@ -22,7 +22,7 @@ template generator selected).
 | Phone and computer on the same Wi-Fi network | Required |
 | Node.js installed on the computer | Required (one-time) |
 | "Expo Go" app from the App Store | Required |
-| Free Expo account (expo.dev), logged in on both computer and phone | Required — Expo Go for SDK 57 will not load a project unless both sides are logged into the same account |
+| Free Expo account (expo.dev), logged in on both computer and phone | Required — Expo Go for SDK 57+ will not load a project unless both sides are logged into the same account |
 | Apple Developer Account | Not required |
 | A Mac specifically | Not required |
 | EAS Build / TestFlight | Not required |

@@ -279,3 +279,20 @@ No build, install, or test commands need to run automatically — the next
 session should ask the user for their actual device-test result before
 running anything on their behalf, since they are executing commands on
 their own computer, not this environment.
+
+## 16. Update 2026-12-02 — upgraded to Expo SDK 58 before device testing
+
+Expo SDK 58 shipped 2026-10-15 and Expo's changelog says the new store
+Expo Go supports only SDK 58, so an SDK 57 project would most likely fail
+to open in the current App Store Expo Go. With the user's approval, all
+Expo-managed dependencies were bumped to the versions listed in
+`node_modules/expo/bundledNativeModules.json` for `expo@58.1.1`
+(react-native 0.88.1, react 19.3.0, expo-sqlite ~58.0.18, etc.) and the
+lockfile regenerated. No app source code changed.
+
+Verified in the cloud after the upgrade: clean `npm install` with no
+flags, `tsc --noEmit` clean, `eslint .` clean, `expo export` for iOS and
+Android both succeed, `expo-doctor` 18/20 (the two failures are network
+checks blocked in that sandbox, not project issues). Still NOT verified:
+anything on a real device — the 12-step sequence in §13 starts from
+step 1 again on this branch (`claude/project-thread-sxuum7`).
