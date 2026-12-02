@@ -10,8 +10,7 @@ this recommendation.
 custom native build — see `AUDIT.md`/`docs/ARCHITECTURE.md` for the
 approved stack, none of which needs native config beyond what Expo Go
 already includes (expo-sqlite, expo-clipboard, expo-network, expo-symbols;
-react-native-reanimated/worklets pinned at the versions bundled with Expo SDK 58 (`expo/bundledNativeModules.json`)
-template generator selected).
+react-native-reanimated/worklets pinned at the versions bundled with Expo SDK 58 `expo/bundledNativeModules.json`).
 
 ## What you need
 
