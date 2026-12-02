@@ -1,0 +1,12 @@
+<view class="wrap">
+  <view class="card" bindtap="goAsr">
+    <view class="title">语音转文字</view>
+    <view class="muted">录音后识别成文字。支持普通话/方言/英语/日语，最长 {{maxMin}} 分钟。</view>
+    <view wx:if="{{!cloudReady}}" class="warn">还没配置云开发环境，识别功能暂不可用（README 第 3 步）。</view>
+  </view>
+  <view class="card" bindtap="goFace">
+    <view class="title">人脸检测</view>
+    <view class="muted">在手机本地检测画面里有几张脸、位置和关键点。图像不上传。</view>
+    <view class="muted">这不是“认出你是谁”，也不是实名核身。</view>
+  </view>
+</view>

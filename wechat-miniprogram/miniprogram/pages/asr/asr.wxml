@@ -1,0 +1,27 @@
+<view class="wrap">
+  <view class="card">
+    <view class="title">识别语言</view>
+    <picker range="{{engines}}" range-key="label" value="{{engineIdx}}" bindchange="onEngine">
+      <view class="muted">当前：{{engines[engineIdx].label}}（点此切换）</view>
+    </picker>
+    <view wx:if="{{!cloudReady}}" class="warn">云开发环境未配置：现在只能录音，不能识别。按 README 填好 CLOUD_ENV 和腾讯云密钥后再用。</view>
+  </view>
+
+  <view class="card">
+    <view class="muted" wx:if="{{status}}">{{status}}</view>
+    <button class="btn" type="{{recording ? 'warn' : 'primary'}}" bindtap="toggle" disabled="{{busy}}">
+      {{recording ? '停止并识别（' + seconds + 's）' : '开始录音'}}
+    </button>
+    <view class="err" wx:if="{{error}}">{{error}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">识别结果</view>
+    <view class="result">{{text || '（还没有结果）'}}</view>
+    <button class="btn" size="mini" bindtap="copy" wx:if="{{text}}">复制</button>
+  </view>
+
+  <view class="card">
+    <view class="muted">提高准确率：离手机 20–30cm、环境安静、语速正常；专有名词多就在腾讯云配置热词表（config.js 的 ASR_HOTWORD_ID）。</view>
+  </view>
+</view>
