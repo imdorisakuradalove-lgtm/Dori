@@ -1,0 +1,9 @@
+page { background: #f6f6f6; color: #1a1a1a; font-size: 30rpx; }
+.wrap { padding: 32rpx; }
+.card { background: #fff; border-radius: 20rpx; padding: 32rpx; margin-bottom: 24rpx; }
+.title { font-size: 36rpx; font-weight: 600; margin-bottom: 12rpx; }
+.muted { color: #888; font-size: 26rpx; line-height: 1.6; }
+.warn { color: #b45309; background: #fff7ed; border-radius: 12rpx; padding: 16rpx 20rpx; font-size: 26rpx; line-height: 1.6; margin-top: 16rpx; }
+.err { color: #b91c1c; background: #fef2f2; border-radius: 12rpx; padding: 16rpx 20rpx; font-size: 26rpx; margin-top: 16rpx; }
+.btn { margin-top: 24rpx; }
+.result { white-space: pre-wrap; line-height: 1.7; min-height: 120rpx; }

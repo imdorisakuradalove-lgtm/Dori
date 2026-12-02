@@ -1,0 +1,31 @@
+<view class="wrap">
+  <view class="card" wx:if="{{!supported}}">
+    <view class="err">这台手机/微信版本不支持本地人脸检测（需要微信基础库 2.25.0+，安卓微信 8.0.25+ / iOS 微信 8.0.24+）。升级微信后再试。</view>
+  </view>
+
+  <view class="card" wx:if="{{supported}}">
+    <view class="tabs">
+      <view class="tab {{mode==='live'?'on':''}}" data-m="live" bindtap="switchMode">实时摄像头</view>
+      <view class="tab {{mode==='photo'?'on':''}}" data-m="photo" bindtap="switchMode">选一张照片</view>
+    </view>
+
+    <view wx:if="{{mode==='live'}}">
+      <view class="cam-box" style="height:{{camH}}px">
+        <camera wx:if="{{camOn}}" class="cam" device-position="{{position}}" flash="off" frame-size="small" resolution="medium" binderror="onCamError" bindinitdone="onCamReady"></camera>
+        <cover-view wx:for="{{boxes}}" wx:key="i" class="box" style="left:{{item.l}}px;top:{{item.t}}px;width:{{item.w}}px;height:{{item.h}}px"></cover-view>
+      </view>
+      <view class="muted">检测到 {{boxes.length}} 张脸 {{fps ? '· ' + fps + ' 次/秒' : ''}}</view>
+      <button class="btn" size="mini" bindtap="flip" wx:if="{{camOn}}">切换前/后摄像头</button>
+      <button class="btn" type="primary" bindtap="startLive" wx:if="{{!camOn}}">打开摄像头</button>
+    </view>
+
+    <view wx:if="{{mode==='photo'}}">
+      <canvas type="2d" id="photoCanvas" class="photo" style="width:{{photoW}}px;height:{{photoH}}px"></canvas>
+      <view class="muted" wx:if="{{photoMsg}}">{{photoMsg}}</view>
+      <button class="btn" type="primary" bindtap="pickPhoto">选择照片</button>
+    </view>
+    <view class="err" wx:if="{{error}}">{{error}}</view>
+    <view class="muted" style="margin-top:16rpx">检测在手机本地完成，画面和照片不上传、不保存。</view>
+  </view>
+
+</view>
