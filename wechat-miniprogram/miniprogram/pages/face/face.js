@@ -71,7 +71,7 @@ Page({
       try {
         this.session.detectFace({
           frameBuffer: frame.data, width: frame.width, height: frame.height,
-          scoreThreshold: 0.5, sourceType: 0, modelMode: 1
+          scoreThreshold: 0.5, sourceType: 1, modelMode: 1
         });
       } catch (e) { /* 单帧失败忽略，下一帧再试 */ }
     });
@@ -137,7 +137,7 @@ Page({
       }, 3000);
       this.session.detectFace({
         frameBuffer: pixels.data.buffer, width: w, height: h,
-        scoreThreshold: 0.5, sourceType: 1, modelMode: 2
+        scoreThreshold: 0.5, sourceType: 1, modelMode: 1
       });
     } catch (e) {
       this.pending = null;

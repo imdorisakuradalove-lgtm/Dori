@@ -3,8 +3,9 @@ const assert = require('assert');
 const { pickMode, extractText } = require('../cloudfunctions/asr/lib');
 const { toUnit, frameToView, fitSize } = require('../miniprogram/utils/faceGeom');
 
-assert.strictEqual(pickMode(30000, false), 'sentence');
-assert.strictEqual(pickMode(59000, false), 'sentence');
+assert.strictEqual(pickMode(10000, false), 'sentence');
+assert.strictEqual(pickMode(15000, false), 'sentence');
+assert.strictEqual(pickMode(30000, false), 'file');
 assert.strictEqual(pickMode(61000, false), 'file');
 assert.strictEqual(pickMode(5000, true), 'file');
 assert.strictEqual(pickMode(undefined, false), 'file');

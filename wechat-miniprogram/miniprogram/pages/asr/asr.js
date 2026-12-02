@@ -68,18 +68,21 @@ Page({
       this.setData({ status: '', error: '已录音，但云开发未配置，无法识别（见 README）。' });
       return;
     }
+    const t0 = Date.now();
     this.setData({ busy: true, status: '上传中…', error: '' });
     try {
       const fileID = await upload(res.tempFilePath, 'asr-tmp');
-      this.setData({ status: (durationMs > 59000 || ENGINES[this.data.engineIdx].slow) ? '识别中（高精度/长录音需要几秒到几十秒）…' : '识别中…' });
+      this.setData({ status: (durationMs > 15000 || ENGINES[this.data.engineIdx].slow) ? '识别中（高精度/长录音需要几秒到几十秒）…' : '识别中…' });
       const out = await call('asr', {
+        action: 'start',
         fileID,
         durationMs,
         engine: ENGINES[this.data.engineIdx].value,
         hotwordId: config.ASR_HOTWORD_ID || undefined
       });
-      const text = (out.text || '').trim();
-      this.setData({ text: text || '（没有识别到语音内容）', status: `完成，用时 ${(out.costMs / 1000).toFixed(1)}s` });
+      const text = out.done ? out.text : await pollTask(out.taskId, fileID);
+      const t = (text || '').trim();
+      this.setData({ text: t || '（没有识别到语音内容）', status: `完成，用时 ${((Date.now() - t0) / 1000).toFixed(1)}s` });
     } catch (e) {
       this.setData({ status: '', error: `识别失败：${e.message || e}` });
     } finally {
@@ -89,3 +92,13 @@ Page({
 
   copy() { wx.setClipboardData({ data: this.data.text }); }
 });
+
+// 异步任务：每 2 秒查一次，最多约 3 分钟。每次查询都是一次独立的短云函数调用（适配免费环境 3 秒超时）。
+async function pollTask(taskId, fileID) {
+  for (let i = 0; i < 90; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const out = await call('asr', { action: 'query', taskId, fileID });
+    if (out.done) return out.text;
+  }
+  throw new Error('识别超时（超过 3 分钟），请缩短录音后重试');
+}
