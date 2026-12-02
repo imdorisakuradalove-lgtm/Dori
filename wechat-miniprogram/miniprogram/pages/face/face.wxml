@@ -28,17 +28,4 @@
     <view class="muted" style="margin-top:16rpx">检测在手机本地完成，画面和照片不上传、不保存。</view>
   </view>
 
-  <view class="card">
-    <view class="title">人脸比对（两张照片是否同一人）</view>
-    <block wx:if="{{!compareEnabled}}">
-      <view class="warn">此功能当前关闭。人脸属于敏感个人信息，比对需要把照片上传到腾讯云；个人主体小程序带这个功能上架审核风险高。确需开启见 README“人脸比对”一节。</view>
-    </block>
-    <block wx:else>
-      <view class="muted">选两张照片，各含一张清晰正脸。照片上传后比对，完成即删除。</view>
-      <button class="btn" bindtap="pickCompare" data-k="a">照片 A {{cmpA ? '✓' : ''}}</button>
-      <button class="btn" bindtap="pickCompare" data-k="b">照片 B {{cmpB ? '✓' : ''}}</button>
-      <button class="btn" type="primary" bindtap="runCompare" disabled="{{!cmpA || !cmpB || comparing}}">开始比对</button>
-      <view class="result" wx:if="{{cmpResult}}">{{cmpResult}}</view>
-    </block>
-  </view>
 </view>

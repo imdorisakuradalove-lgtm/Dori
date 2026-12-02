@@ -1,6 +1,4 @@
-const config = require('../../config');
 const { ensureScope } = require('../../utils/auth');
-const { cloudReady, upload, call } = require('../../utils/cloud');
 const { toUnit, frameToView, fitSize } = require('../../utils/faceGeom');
 
 const DETECT_INTERVAL_MS = 150; // 实时模式每 150ms 送一帧，够流畅又不太耗电
@@ -9,8 +7,7 @@ Page({
   data: {
     supported: true, mode: 'live', camOn: false, position: 'front',
     camH: 0, boxes: [], fps: 0, error: '',
-    photoW: 300, photoH: 300, photoMsg: '',
-    compareEnabled: !!config.ENABLE_FACE_COMPARE, cmpA: '', cmpB: '', comparing: false, cmpResult: ''
+    photoW: 300, photoH: 300, photoMsg: ''
   },
 
   onLoad() {
@@ -177,36 +174,6 @@ Page({
         node ? resolve(node) : reject(new Error('画布未就绪'));
       });
     });
-  },
-
-  // ---------- 人脸比对（默认关闭） ----------
-  async pickCompare(e) {
-    const k = e.currentTarget.dataset.k;
-    try {
-      const r = await wx.chooseMedia({ count: 1, mediaType: ['image'], sizeType: ['compressed'] });
-      this.setData({ [k === 'a' ? 'cmpA' : 'cmpB']: r.tempFiles[0].tempFilePath, cmpResult: '' });
-    } catch (err) { /* 取消 */ }
-  },
-
-  async runCompare() {
-    if (!config.ENABLE_FACE_COMPARE) return;
-    if (!cloudReady()) { this.setData({ cmpResult: '云开发未配置，无法比对（见 README）。' }); return; }
-    const ok = await new Promise(r => wx.showModal({
-      title: '上传照片前确认',
-      content: '两张照片将上传到腾讯云做人脸比对，比对完成后立即删除，不用于其他用途。是否同意？',
-      confirmText: '同意', cancelText: '不同意', success: m => r(m.confirm)
-    }));
-    if (!ok) return;
-    this.setData({ comparing: true, cmpResult: '比对中…' });
-    try {
-      const [a, b] = await Promise.all([upload(this.data.cmpA, 'face-tmp'), upload(this.data.cmpB, 'face-tmp')]);
-      const out = await call('faceCompare', { fileA: a, fileB: b });
-      this.setData({ cmpResult: `相似度 ${out.score.toFixed(1)} / 100\n判断：${out.same ? '大概率是同一人' : '大概率不是同一人'}（阈值 ${out.threshold}，仅供参考，不能作为身份证明）` });
-    } catch (err) {
-      this.setData({ cmpResult: `比对失败：${err.message || err}` });
-    } finally {
-      this.setData({ comparing: false });
-    }
   }
 });
 
