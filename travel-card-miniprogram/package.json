@@ -1,0 +1,13 @@
+{
+  "name": "travel-card-miniprogram",
+  "private": true,
+  "description": "出行沟通卡 微信小程序（纯本地）。package.json 只用于本地测试，不会打包进小程序。",
+  "scripts": {
+    "test": "node test/data.test.js && node test/render.test.js",
+    "sfx": "python3 tools/make_sfx.py"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3",
+    "miniprogram-simulate": "^1.6.1"
+  }
+}

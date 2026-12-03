@@ -1,0 +1,11 @@
+page { background: #FFF5F5; }
+.alarm { display: flex; align-items: center; background: #fff; border: 4rpx solid #C62828; color: #C62828; border-radius: 24rpx; padding: 24rpx 28rpx; }
+.alarm.on { background: #C62828; color: #fff; animation: pulse 0.6s infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: .75; } }
+.al-i { font-size: 52rpx; margin-right: 18rpx; }
+.al-t { font-size: 32rpx; font-weight: 800; }
+.al-s { font-size: 22rpx; opacity: .85; }
+.tel-n { font-size: 30rpx; font-weight: 700; }
+.tel-num { font-size: 30rpx; font-weight: 800; color: #C62828; margin-left: 16rpx; }
+.me-i { font-size: 52rpx; margin-right: 18rpx; }
+.dial { margin-left: 12rpx; background: #FFEBEE; color: #C62828; }

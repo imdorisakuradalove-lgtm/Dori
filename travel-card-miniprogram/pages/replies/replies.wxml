@@ -1,0 +1,19 @@
+<view class="wrap">
+  <view class="ask">
+    <view class="ja">{{r.ask.ja}}</view>
+    <view class="zh">{{r.ask.zh}}（把手机递给对方）</view>
+  </view>
+  <view class="grid">
+    <view wx:for="{{r.items}}" wx:key="id" class="ans {{picked.id === item.id ? 'on' : ''}}" bindtap="pick" data-id="{{item.id}}">
+      <view class="a-ja">{{item.ja}}</view>
+      <view class="a-zh">{{item.zh}}</view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{picked}}" class="result" bindtap="clear">
+  <view class="r-l">对方的回答是</view>
+  <view class="r-zh">{{picked.zh}}</view>
+  <view class="r-ja">{{picked.ja}}（{{picked.kana}}）</view>
+  <view class="r-x">点击关闭</view>
+</view>
+<sos wx:if="{{!picked}}" />

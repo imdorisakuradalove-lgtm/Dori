@@ -1,0 +1,66 @@
+<view class="wrap">
+  <view class="hero">
+    <view class="row">
+      <text class="flag">{{pack.flag}}</text>
+      <view class="grow">
+        <view class="hero-t">{{pack.name}} · 不会说也能沟通</view>
+        <view class="hero-s">全部离线可用 · 点一句，给对方看</view>
+      </view>
+      <view class="stampchip" bindtap="go" data-url="/pages/stamps/stamps">🏮 {{stampCount}} 章</view>
+    </view>
+    <view class="opener" bindtap="openOpener">
+      <view class="ja op-ja">{{pack.opener.ja}}</view>
+      <view class="op-zh">先给对方看这句：{{pack.opener.zh}}</view>
+    </view>
+  </view>
+
+  <view class="emer" bindtap="go" data-url="/pages/emergency/emergency">
+    <text class="emer-i">🆘</text>
+    <view class="grow"><view class="emer-t">紧急求助</view><view class="emer-s">110 / 119 / 中文热线 / 救命短语</view></view>
+    <text class="emer-a">›</text>
+  </view>
+
+  <view class="search">
+    <input class="search-in" placeholder="搜中文或日语，例如：厕所、退税、病院" value="{{q}}" bindinput="onSearch" confirm-type="search" />
+    <text wx:if="{{q}}" class="search-x" bindtap="clearSearch">✕</text>
+  </view>
+
+  <view wx:if="{{q}}">
+    <view wx:if="{{!hits.length}}" class="empty">没有找到。试试换个说法，或用下面的“指着回答”。</view>
+    <view wx:for="{{hits}}" wx:key="id" class="card hit" bindtap="openPhrase" data-id="{{item.id}}">
+      <view class="tag">{{item.sceneTitle}}</view>
+      <view class="ja">{{item.ja}}</view>
+      <view class="kana">{{item.kana}}</view>
+      <view class="zh">{{item.zh}}</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="tools">
+      <view class="tool" bindtap="go" data-url="/pages/replies/replies"><text class="tool-i">👉</text><text>指着回答</text></view>
+      <view class="tool" bindtap="go" data-url="/pages/allergy/allergy"><text class="tool-i">🥜</text><text>过敏卡</text></view>
+      <view class="tool" bindtap="go" data-url="/pages/taxfree/taxfree"><text class="tool-i">🧾</text><text>退税</text></view>
+      <view class="tool" bindtap="go" data-url="/pages/profile/profile"><text class="tool-i">🪪</text><text>信息卡</text></view>
+    </view>
+
+    <view class="h2">场景</view>
+    <view class="grid">
+      <view wx:for="{{pack.scenes}}" wx:key="id" class="tile" style="background: {{item.color}}" bindtap="openScene" data-id="{{item.id}}">
+        <text class="tile-e">{{item.emoji}}</text>
+        <text class="tile-t">{{item.title}}</text>
+        <text class="tile-n">{{item.n}} 句</text>
+      </view>
+    </view>
+
+    <view wx:if="{{recent.length}}">
+      <view class="h2">最近出示</view>
+      <view wx:for="{{recent}}" wx:key="id" class="card hit" bindtap="openPhrase" data-id="{{item.id}}">
+        <view class="ja">{{item.ja}}</view>
+        <view class="zh">{{item.zh}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{pack.draft}}" class="draft">短语为草稿，尚未经过日语母语者审校。紧急情况请优先拨打 110 / 119。</view>
+  </block>
+</view>
+<sos />

@@ -1,0 +1,6 @@
+.ic { font-size: 48rpx; margin-right: 18rpx; }
+.t { font-size: 30rpx; font-weight: 700; }
+.set { padding: 18rpx 0; border-bottom: 2rpx solid #F0EBE0; }
+.set:last-child { border-bottom: none; }
+.about view { font-size: 24rpx; color: #555; line-height: 1.7; }
+.clear { display: flex; margin-top: 30rpx; border-color: #C62828; color: #C62828; }

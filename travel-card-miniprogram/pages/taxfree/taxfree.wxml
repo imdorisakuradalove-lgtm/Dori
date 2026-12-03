@@ -1,0 +1,15 @@
+<view class="wrap">
+  <view class="card">
+    <view class="h1">三步拿回消费税</view>
+    <view wx:for="{{tf.steps}}" wx:key="t" class="step">
+      <view class="num">{{index + 1}}</view>
+      <view class="grow"><view class="st">{{item.t}}</view><view class="sd">{{item.d}}</view></view>
+    </view>
+  </view>
+  <view class="h2">要用的话</view>
+  <view wx:for="{{tf.phrases}}" wx:key="id" class="card" bindtap="show" data-id="{{item.id}}">
+    <view class="ja">{{item.ja}}</view><view class="kana">{{item.kana}}</view><view class="zh">{{item.zh}}</view>
+  </view>
+  <view class="draft">{{tf.caution}} 本页更新于 {{tf.updated}}。</view>
+</view>
+<sos />

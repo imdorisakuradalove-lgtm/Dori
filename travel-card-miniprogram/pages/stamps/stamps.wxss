@@ -1,0 +1,11 @@
+.head { margin-bottom: 20rpx; }
+.bar { height: 14rpx; background: #E4DFD3; border-radius: 999rpx; margin-top: 18rpx; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, #C9A227, #C0592B); }
+.done { margin-top: 16rpx; font-weight: 700; color: #8D6E00; }
+.board { display: flex; flex-wrap: wrap; background: #FFFDF7; border-radius: 24rpx; padding: 20rpx 0; border: 2rpx solid #E4DFD3; }
+.cell { width: 33.33%; display: flex; flex-direction: column; align-items: center; padding: 18rpx 0; }
+.stamp { width: 150rpx; height: 150rpx; border-radius: 50%; border: 6rpx dashed #D0C9B8; color: #D0C9B8; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.stamp.got { border-style: double; border-width: 10rpx; opacity: .92; }
+.ch { font-size: 72rpx; font-weight: 900; font-family: "Hiragino Mincho ProN", "Songti SC", serif; }
+.nm { font-size: 24rpx; margin-top: 10rpx; }
+.dt { font-size: 20rpx; color: #999; }

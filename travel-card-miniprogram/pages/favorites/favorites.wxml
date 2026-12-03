@@ -1,0 +1,13 @@
+<view class="wrap">
+  <view wx:if="{{!list.length}}" class="empty">还没有收藏。<view>在场景里点 ☆，常用的话会出现在这里。</view></view>
+  <view wx:for="{{list}}" wx:key="id" class="card row">
+    <view class="grow" bindtap="open" data-id="{{item.id}}">
+      <view class="tag">{{item.sceneTitle}}</view>
+      <view class="ja">{{item.ja}}</view>
+      <view class="kana">{{item.kana}}</view>
+      <view class="zh">{{item.zh}}</view>
+    </view>
+    <text class="star on" catchtap="unfav" data-id="{{item.id}}">★</text>
+  </view>
+</view>
+<sos />

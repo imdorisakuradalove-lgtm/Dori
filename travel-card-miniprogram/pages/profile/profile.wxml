@@ -1,0 +1,19 @@
+<view class="wrap" wx:if="{{mode === 'edit'}}">
+  <view class="muted intro">只存在这台手机，不上传。紧急时出示给急救人员或警察。不想填的可以空着。</view>
+  <view wx:for="{{fields}}" wx:key="k" class="card f">
+    <view class="fl">{{item.zh}} <text class="muted">{{item.ja}}</text></view>
+    <textarea wx:if="{{item.k === 'stay' || item.k === 'medical' || item.k === 'meds'}}" class="in ta" value="{{p[item.k]}}" placeholder="{{item.ph}}" data-k="{{item.k}}" bindinput="onInput" auto-height maxlength="200" />
+    <input wx:else class="in" value="{{p[item.k]}}" placeholder="{{item.ph}}" data-k="{{item.k}}" bindinput="onInput" maxlength="80" />
+  </view>
+  <view class="btn save" bindtap="save">保存并生成卡片</view>
+</view>
+
+<view class="showv" wx:else>
+  <view class="sv-title">緊急時の情報 <text class="sv-sub">（きんきゅうじのじょうほう，紧急时的信息）</text></view>
+  <view wx:for="{{filled}}" wx:key="k" class="sv-row">
+    <view class="sv-l">{{item.ja}}<text class="sv-k">（{{item.kana}}）</text></view>
+    <view class="sv-v">{{p[item.k]}}</view>
+  </view>
+  <view class="btn ghost" bindtap="edit">修改</view>
+</view>
+<sos />
