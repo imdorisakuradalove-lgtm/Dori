@@ -4,7 +4,7 @@ const sound = require('../../utils/sound.js');
 
 const FIELDS = [
   { k: 'name', zh: '姓名（护照拼音）', ja: '名前', kana: 'なまえ', ph: 'ZHANG SAN' },
-  { k: 'nation', zh: '国籍', ja: '国籍', kana: 'こくせき', ph: '中国（中国）' },
+  { k: 'nation', zh: '国籍', ja: '国籍', kana: 'こくせき', ph: '中国（ちゅうごく）' },
   { k: 'stay', zh: '住宿地（酒店名 + 日文地址，可粘贴）', ja: '滞在先', kana: 'たいざいさき', ph: '◯◯ホテル 東京都…' },
   { k: 'contact', zh: '紧急联系人和电话', ja: '緊急連絡先', kana: 'きんきゅうれんらくさき', ph: '+86 …' },
   { k: 'blood', zh: '血型', ja: '血液型', kana: 'けつえきがた', ph: 'A / B / O / AB' },
@@ -31,5 +31,7 @@ Page({
     this.setData({ filled, mode: filled.length ? 'show' : 'edit' });
   },
   edit() { this.setData({ mode: 'edit' }); },
-  onShow() { if (this.data.mode === 'show') { try { wx.setKeepScreenOn({ keepScreenOn: true }); } catch (e) {} } }
+  onShow() { if (this.data.mode === 'show') { try { wx.setKeepScreenOn({ keepScreenOn: true }); } catch (e) {} } },
+  onHide() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} },
+  onUnload() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} }
 });
