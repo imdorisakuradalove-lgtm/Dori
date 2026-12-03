@@ -53,7 +53,7 @@ t('场景数量与集章字唯一', () => {
 t('紧急：电话号码只含数字和 + -，110/119 都在', () => {
   pack.hotlines.forEach(h => assert.ok(/^\+?[0-9-]+$/.test(h.tel), h.tel));
   const tels = pack.hotlines.map(h => h.tel);
-  ['110', '119', '118', '050-3816-2787', '+81-3-6450-2195', '+86-10-12308'].forEach(x => assert.ok(tels.indexOf(x) >= 0, x));
+  ['110', '119', '118', '050-3816-2787', '03-3501-0110', '+81-3-6450-2195', '+86-10-12308'].forEach(x => assert.ok(tels.indexOf(x) >= 0, x));
   pack.emergency.filter(e => e.tel).forEach(e => assert.ok(['110', '119'].indexOf(e.tel) >= 0));
 });
 
@@ -87,8 +87,10 @@ t('过敏卡：只有饮食禁忌时不出现“过敏”开头', () => {
   assert.ok(c[0].ja.indexOf('アルコール') === 0);
 });
 
-t('过敏原：8 种必须标示', () => {
-  assert.strictEqual(A.allergens.filter(a => a.mandatory).length, 8);
+t('过敏原：9 种必须标示（2026-04-01 起含腰果），含开心果', () => {
+  assert.strictEqual(A.allergens.filter(a => a.mandatory).length, 9);
+  assert.ok(A.allergens.some(a => a.id === 'cashew' && a.mandatory));
+  assert.ok(A.allergens.some(a => a.id === 'pistachio' && !a.mandatory));
 });
 
 t('搜索：中文、日语、平假名都能命中，前缀优先', () => {

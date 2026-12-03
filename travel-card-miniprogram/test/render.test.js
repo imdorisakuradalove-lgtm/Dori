@@ -150,9 +150,9 @@ await t('出示页：叮咚提示音无视静音设置也会响', async () => {
   delete mem.tc_settings;
 });
 
-await t('紧急页：6 个号码、11 句、拨号调用系统电话、吸引注意可开关', async () => {
+await t('紧急页：7 个号码、11 句、拨号调用系统电话、吸引注意可开关', async () => {
   const c = mount('pages/emergency/emergency');
-  assert.strictEqual(c.querySelectorAll('.tel').length, 6);
+  assert.strictEqual(c.querySelectorAll('.tel').length, 7);
   assert.ok(txt(c).indexOf('火事です') >= 0);
   await tap(c.querySelector('.tel'));
   assert.strictEqual(calls.tel.pop(), '110');

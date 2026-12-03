@@ -1,16 +1,18 @@
 // 过敏卡数据（日本包）。草稿，未经母语审校。
-// 过敏原分组依据：日本食品标示制度的“特定原材料”（必须标示）与“准特定原材料”（推荐标示）。
-// 具体清单以消费者厅最新公告为准（本文件未逐条对照原文，列为待核实）。
+// 过敏原分组依据：日本食品标示制度的“特定原材料”（必须标示，9 种）与“准特定原材料”（推荐标示，20 种）。
+// 2026-04-01 起：カシューナッツ 升为特定原材料（过渡期到 2028-03-31，旧包装可能还没标），ピスタチオ 新增为准特定原材料。
+// 来源：京都府・さいたま市 食品表示页面（均更新于 2026-04-03，转述消费者厅通知）。核对日 2026-12-03。
 
 const allergens = [
   // mandatory: 特定原材料（包装食品必须标示）
   { id: 'shrimp', zh: '虾', ja: 'えび', kana: 'えび', mandatory: true },
+  { id: 'cashew', zh: '腰果', ja: 'カシューナッツ', kana: 'カシューナッツ', mandatory: true },
   { id: 'crab', zh: '蟹', ja: 'かに', kana: 'かに', mandatory: true },
   { id: 'walnut', zh: '核桃', ja: 'くるみ', kana: 'くるみ', mandatory: true },
   { id: 'wheat', zh: '小麦', ja: '小麦', kana: 'こむぎ', mandatory: true },
   { id: 'buckwheat', zh: '荞麦', ja: 'そば', kana: 'そば', mandatory: true },
   { id: 'egg', zh: '鸡蛋', ja: '卵', kana: 'たまご', mandatory: true },
-  { id: 'milk', zh: '牛奶 / 乳制品', ja: '乳製品', kana: 'にゅうせいひん', mandatory: true },
+  { id: 'milk', zh: '牛奶 / 乳制品', ja: '乳（牛乳・乳製品）', kana: 'にゅう（ぎゅうにゅう・にゅうせいひん）', mandatory: true },
   { id: 'peanut', zh: '花生', ja: '落花生（ピーナッツ）', kana: 'らっかせい（ピーナッツ）', mandatory: true },
   // 推荐标示：餐厅和小店不一定会标，更要当面问
   { id: 'sesame', zh: '芝麻', ja: 'ごま', kana: 'ごま' },
@@ -18,9 +20,9 @@ const allergens = [
   { id: 'fish', zh: '鱼', ja: '魚', kana: 'さかな' },
   { id: 'squid', zh: '鱿鱼', ja: 'いか', kana: 'いか' },
   { id: 'salmonroe', zh: '鲑鱼子', ja: 'いくら', kana: 'いくら' },
-  { id: 'cashew', zh: '腰果', ja: 'カシューナッツ', kana: 'カシューナッツ' },
   { id: 'almond', zh: '杏仁（巴旦木）', ja: 'アーモンド', kana: 'アーモンド' },
   { id: 'macadamia', zh: '夏威夷果', ja: 'マカダミアナッツ', kana: 'マカダミアナッツ' },
+  { id: 'pistachio', zh: '开心果', ja: 'ピスタチオ', kana: 'ピスタチオ' },
   { id: 'kiwi', zh: '猕猴桃', ja: 'キウイフルーツ', kana: 'キウイフルーツ' },
   { id: 'peach', zh: '桃子', ja: 'もも', kana: 'もも' },
   { id: 'gelatin', zh: '明胶', ja: 'ゼラチン', kana: 'ゼラチン' }

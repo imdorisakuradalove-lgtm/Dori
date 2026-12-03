@@ -1,6 +1,6 @@
 <view class="wrap" wx:if="{{!full}}">
   <view class="draft">严重过敏请随身带药，并优先选择有过敏原标示的连锁店或便利店包装食品。本卡为草稿，未经母语审校。</view>
-  <view class="h2">必须标示的 8 种 <text class="muted">（包装食品上会写）</text></view>
+  <view class="h2">必须标示的 9 种 <text class="muted">（包装食品上会写；腰果 2026-04 才加入，旧包装可能没标）</text></view>
   <view class="chips">
     <view wx:for="{{must}}" wx:key="id" class="chip {{sel[item.id] ? 'on' : ''}}" bindtap="pick" data-id="{{item.id}}">{{item.zh}}<text class="cj">{{item.ja}}</text></view>
   </view>

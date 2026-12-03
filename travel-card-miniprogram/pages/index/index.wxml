@@ -4,7 +4,7 @@
       <text class="flag">{{pack.flag}}</text>
       <view class="grow">
         <view class="hero-t">{{pack.name}} · 不会说也能沟通</view>
-        <view class="hero-s">全部离线可用 · 点一句，给对方看</view>
+        <view class="hero-s">内容内置、不联网 · 点一句，给对方看</view>
       </view>
       <view class="stampchip" bindtap="go" data-url="/pages/stamps/stamps">🏮 {{stampCount}} 章</view>
     </view>
@@ -60,7 +60,7 @@
       </view>
     </view>
 
-    <view wx:if="{{pack.draft}}" class="draft">短语为草稿，尚未经过日语母语者审校。紧急情况请优先拨打 110 / 119。</view>
+    <view wx:if="{{pack.draft}}" class="draft">短语为草稿，尚未经过日语母语者审校。紧急情况请优先拨打 110 / 119。出发前请在飞行模式下试开一次；打不开就把常用卡截图存相册。</view>
   </block>
 </view>
 <sos />

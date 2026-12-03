@@ -44,5 +44,8 @@ Page({
     if (store.addStamp('allergy')) { sound.play('stamp', { haptic: 'heavy' }); wx.showToast({ title: '获得「安」章', icon: 'none' }); }
     else sound.play('chime', { ignoreMute: true, force: true });
   },
-  closeFull() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} this.setData({ full: false }); }
+  closeFull() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} this.setData({ full: false }); },
+  // 全屏时直接返回/切后台，也要关掉屏幕常亮（原来会一直亮着耗电）
+  onHide() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} },
+  onUnload() { try { wx.setKeepScreenOn({ keepScreenOn: false }); } catch (e) {} }
 });
