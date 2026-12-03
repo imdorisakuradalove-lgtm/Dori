@@ -1,0 +1,20 @@
+<view class="wrap">
+  <view class="card row" bindtap="profile"><text class="ic">🪪</text><view class="grow"><view class="t">我的信息卡</view><view class="muted">住址、紧急联系人、过敏、用药（只存本机）</view></view><text>›</text></view>
+  <view class="h2">设置</view>
+  <view class="card">
+    <view class="set row" bindtap="toggle" data-k="sound"><view class="grow">音效</view><switch checked="{{s.sound}}" /></view>
+    <view class="set row" bindtap="toggle" data-k="haptic"><view class="grow">振动反馈</view><switch checked="{{s.haptic}}" /></view>
+    <view class="set row" bindtap="toggle" data-k="brighten"><view class="grow">出示时自动调亮屏幕</view><switch checked="{{s.brighten}}" /></view>
+    <view class="set row" bindtap="testSound"><view class="grow">试听“叮咚”</view><text>🔔</text></view>
+  </view>
+  <view class="h2">关于</view>
+  <view class="card about">
+    <view>· 全部内容内置在小程序里，不联网、不登录、不收集任何个人信息；你填写的内容只存在这台手机。</view>
+    <view>· 不是翻译软件：句子是事先写好的，给对方看或让对方指着回答。</view>
+    <view wx:if="{{draft}}">· 短语为草稿，尚未经过日语母语者审校（内容日期 {{contentDate}}）。</view>
+    <view>· 音效为程序合成的原创声音。</view>
+    <view>· 电话号码来源：中国外交部领事司通知、日本国家旅游局（JNTO）。拨打前请再确认。</view>
+  </view>
+  <view class="btn ghost clear" bindtap="clear">清除本机数据</view>
+</view>
+<sos />

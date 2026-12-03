@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view class="band" style="background: {{scene.color}}">
+    <text class="band-s">{{scene.stamp}}</text>
+    <view class="grow">
+      <view class="band-t">{{scene.title}}</view>
+      <view class="band-d">点一句全屏给对方看 · 第一次出示可盖「{{scene.stamp}}」章</view>
+    </view>
+  </view>
+  <view wx:for="{{scene.phrases}}" wx:key="id" class="card row">
+    <view class="grow" bindtap="open" data-id="{{item.id}}">
+      <view class="ja">{{item.ja}}</view>
+      <view class="kana">{{item.kana}}</view>
+      <view class="zh">{{item.zh}}<text wx:if="{{item.tpl}}" class="tag tplt">◯◯ 现场指给对方</text></view>
+    </view>
+    <text class="star {{favs[item.id] ? 'on' : ''}}" catchtap="fav" data-id="{{item.id}}">{{favs[item.id] ? '★' : '☆'}}</text>
+  </view>
+</view>
+<sos />

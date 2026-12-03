@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view class="head">
+    <view class="h1">旅途集章 {{b.got}} / {{b.total}}</view>
+    <view class="muted">日本车站有盖纪念章的习惯（駅スタンプ，えきスタンプ，车站纪念章）。这里每用一次新场景，就替你盖一枚。</view>
+    <view class="bar"><view class="fill" style="width: {{b.got * 100 / b.total}}%"></view></view>
+    <view wx:if="{{b.done}}" class="done">🎉 全部集齐：你已经能在日本独立办完大部分事了</view>
+  </view>
+  <view class="board">
+    <view wx:for="{{b.items}}" wx:key="key" class="cell" bindtap="tapStamp" data-i="{{index}}">
+      <view class="stamp {{item.got ? 'got' : ''}}" style="{{item.got ? 'color:' + item.color + ';border-color:' + item.color + ';transform: rotate(' + item.rot + 'deg)' : ''}}">
+        <text class="ch">{{item.ch}}</text>
+      </view>
+      <view class="nm">{{item.name}}</view>
+      <view class="dt">{{item.got ? item.date : '未获得'}}</view>
+    </view>
+  </view>
+</view>
+<sos />

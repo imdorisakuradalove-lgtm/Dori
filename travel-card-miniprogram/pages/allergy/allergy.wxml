@@ -1,0 +1,42 @@
+<view class="wrap" wx:if="{{!full}}">
+  <view class="draft">严重过敏请随身带药，并优先选择有过敏原标示的连锁店或便利店包装食品。本卡为草稿，未经母语审校。</view>
+  <view class="h2">必须标示的 8 种 <text class="muted">（包装食品上会写）</text></view>
+  <view class="chips">
+    <view wx:for="{{must}}" wx:key="id" class="chip {{sel[item.id] ? 'on' : ''}}" bindtap="pick" data-id="{{item.id}}">{{item.zh}}<text class="cj">{{item.ja}}</text></view>
+  </view>
+  <view class="h2">其他常见 <text class="muted">（不强制标示，更要当面问）</text></view>
+  <view class="chips">
+    <view wx:for="{{more}}" wx:key="id" class="chip {{sel[item.id] ? 'on' : ''}}" bindtap="pick" data-id="{{item.id}}">{{item.zh}}<text class="cj">{{item.ja}}</text></view>
+  </view>
+  <view class="h2">严重程度</view>
+  <view class="chips">
+    <view class="chip {{small ? 'on' : ''}}" bindtap="toggle" data-k="small">哪怕一点点也会发作</view>
+    <view class="chip {{ana ? 'on' : ''}}" bindtap="toggle" data-k="ana">发生过过敏性休克</view>
+  </view>
+  <view class="h2">饮食禁忌 <text class="muted">（不是过敏）</text></view>
+  <view class="chips">
+    <view wx:for="{{diets}}" wx:key="id" class="chip {{dsel[item.id] ? 'on' : ''}}" bindtap="pickDiet" data-id="{{item.id}}">{{item.zh}}</view>
+  </view>
+
+  <view class="h2">预览</view>
+  <view class="card">
+    <view wx:if="{{!card.length}}" class="muted">选择上面的项目后，这里会生成日文卡片。</view>
+    <view wx:for="{{card}}" wx:key="index" class="cl {{item.strong ? 'strong' : ''}} {{item.kind}}">
+      <view class="ja">{{item.ja}}</view>
+      <view class="kana">{{item.kana}}</view>
+      <view class="zh">{{item.zh}}</view>
+    </view>
+  </view>
+  <view class="btn red full-btn" bindtap="showFull">全屏出示给店员</view>
+  <view class="muted tip">提示：全屏后可截屏保存到相册，没网时也能从相册打开。</view>
+</view>
+
+<view class="fullv" wx:else bindtap="closeFull">
+  <view class="fv-title">⚠️ 食物アレルギー</view>
+  <view wx:for="{{card}}" wx:key="index" class="fv-l {{item.strong ? 'fv-strong' : ''}} {{item.kind === 'list' ? 'fv-list' : ''}}">
+    <view class="fv-ja">{{item.ja}}</view>
+    <view class="fv-zh">{{item.zh}}</view>
+  </view>
+  <view class="fv-close">点击任意处返回</view>
+</view>
+<sos wx:if="{{!full}}" />

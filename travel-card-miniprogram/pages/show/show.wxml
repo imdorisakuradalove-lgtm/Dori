@@ -1,0 +1,21 @@
+<view class="stage">
+  <swiper class="sw" current="{{index}}" bindchange="onSwipe" duration="250">
+    <swiper-item wx:for="{{list}}" wx:key="id">
+      <view class="slide">
+        <view class="ja big" style="font-size: {{item.size}}rpx">{{item.ja}}</view>
+        <view wx:if="{{bigKana}}" class="kana big-kana">{{item.kana}}</view>
+        <view class="line"></view>
+        <view class="zh big-zh">{{item.zh}}</view>
+        <view wx:if="{{item.tpl}}" class="tplhint">◯◯ 的部分：请指着地图、车票或写在纸上给对方看</view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="pager" wx:if="{{total > 1}}">{{index + 1}} / {{total}} · 左右滑动换句</view>
+  <view class="bar">
+    <view class="b" bindtap="chime"><text class="bi">🔔</text><text>叮咚</text></view>
+    <view class="b" bindtap="replies"><text class="bi">👉</text><text>指着回答</text></view>
+    <view class="b" bindtap="toggleKana"><text class="bi">あ</text><text>{{bigKana ? '隐藏读音' : '显示读音'}}</text></view>
+    <view class="b" bindtap="toggleFav"><text class="bi {{fav ? 'gold' : ''}}">{{fav ? '★' : '☆'}}</text><text>收藏</text></view>
+  </view>
+</view>
+<sos />

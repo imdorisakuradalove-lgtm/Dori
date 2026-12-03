@@ -1,0 +1,4 @@
+.step { display: flex; margin-top: 22rpx; }
+.num { width: 52rpx; height: 52rpx; border-radius: 50%; background: #14213D; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-right: 20rpx; flex-shrink: 0; }
+.st { font-size: 30rpx; font-weight: 700; }
+.sd { font-size: 26rpx; color: #555; margin-top: 6rpx; line-height: 1.5; }

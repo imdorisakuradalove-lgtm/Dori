@@ -1,0 +1,4 @@
+<view class="sos" bindtap="go" aria-role="button" aria-label="紧急求助">
+  <text class="sos-t">SOS</text>
+  <text class="sos-s">紧急</text>
+</view>

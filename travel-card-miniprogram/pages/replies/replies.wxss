@@ -1,0 +1,12 @@
+.ask { background: #14213D; color: #fff; border-radius: 24rpx; padding: 26rpx; margin-bottom: 20rpx; }
+.ask .zh { color: #CFD8DC; }
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.ans { width: 48.5%; background: #fff; border-radius: 20rpx; padding: 26rpx 18rpx; margin-bottom: 16rpx; text-align: center; box-sizing: border-box; border: 4rpx solid transparent; }
+.ans.on { border-color: #C9A227; }
+.a-ja { font-size: 38rpx; font-weight: 800; color: #111; }
+.a-zh { font-size: 22rpx; color: #888; margin-top: 6rpx; }
+.result { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(20,33,61,.96); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+.r-l { font-size: 28rpx; opacity: .8; }
+.r-zh { font-size: 96rpx; font-weight: 900; margin: 20rpx 0; text-align: center; padding: 0 40rpx; }
+.r-ja { font-size: 30rpx; opacity: .85; }
+.r-x { margin-top: 60rpx; font-size: 22rpx; opacity: .6; }

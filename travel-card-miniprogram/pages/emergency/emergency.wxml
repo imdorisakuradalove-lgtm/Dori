@@ -1,0 +1,34 @@
+<view class="wrap">
+  <view class="alarm {{alarming ? 'on' : ''}}" bindtap="toggleAlarm">
+    <text class="al-i">📢</text>
+    <view class="grow">
+      <view class="al-t">{{alarming ? '点击停止提示音' : '吸引周围人注意'}}</view>
+      <view class="al-s">静音模式下也会响</view>
+    </view>
+  </view>
+
+  <view class="h2">一键拨打</view>
+  <view wx:for="{{hotlines}}" wx:key="id" class="card row tel" bindtap="call" data-tel="{{item.tel}}">
+    <view class="grow">
+      <view class="tel-n">{{item.name}}</view>
+      <view class="muted">{{item.note}}</view>
+    </view>
+    <view class="tel-num">{{item.tel}}</view>
+  </view>
+
+  <view class="card row me" bindtap="profile">
+    <text class="me-i">🪪</text>
+    <view class="grow">
+      <view class="tel-n">{{hasProfile ? '出示我的信息卡' : '填写我的信息卡（住址、过敏、用药）'}}</view>
+      <view class="muted">急救人员最先问的信息，只存在本机</view>
+    </view>
+  </view>
+
+  <view class="h2">救命短语（点开全屏给对方看）</view>
+  <view wx:for="{{phrases}}" wx:key="id" class="card" bindtap="show" data-id="{{item.id}}">
+    <view class="ja">{{item.ja}}</view>
+    <view class="kana">{{item.kana}}</view>
+    <view class="zh">{{item.zh}}<text wx:if="{{item.tel}}" class="tag dial">拨 {{item.tel}}</text></view>
+  </view>
+  <view wx:if="{{draft}}" class="draft">短语为草稿，尚未经过日语母语者审校。生命危险时直接拨打 119，并把手机给对方看。</view>
+</view>

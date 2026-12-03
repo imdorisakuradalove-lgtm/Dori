@@ -1,0 +1,17 @@
+{
+  "description": "出行沟通卡（纯本地，无后端）",
+  "packOptions": { "ignore": [
+    { "type": "folder", "value": "test" },
+    { "type": "folder", "value": "tools" },
+    { "type": "folder", "value": "node_modules" },
+    { "type": "file", "value": "package.json" },
+    { "type": "file", "value": "package-lock.json" },
+    { "type": "file", "value": "README.md" }
+  ] },
+  "setting": { "urlCheck": true, "es6": true, "enhance": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.0",
+  "appid": "touristappid",
+  "projectname": "travel-card",
+  "condition": {}
+}

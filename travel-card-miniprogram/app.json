@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/favorites/favorites",
+    "pages/stamps/stamps",
+    "pages/me/me",
+    "pages/scene/scene",
+    "pages/show/show",
+    "pages/emergency/emergency",
+    "pages/allergy/allergy",
+    "pages/taxfree/taxfree",
+    "pages/replies/replies",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#14213D",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "出行沟通卡",
+    "backgroundColor": "#F4F1EA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7A7A7A",
+    "selectedColor": "#14213D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "场景" },
+      { "pagePath": "pages/favorites/favorites", "text": "收藏" },
+      { "pagePath": "pages/stamps/stamps", "text": "集章" },
+      { "pagePath": "pages/me/me", "text": "我的" }
+    ]
+  },
+  "usingComponents": {
+    "sos": "/components/sos/sos"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
